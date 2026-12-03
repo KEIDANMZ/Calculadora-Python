@@ -36,20 +36,20 @@ class Calculadora:
                     if opcao == 1:
                         resp = n1 + n2
                         self.exibir_resultado(resp)
-                        return breakpoint
+                        return
                     elif opcao == 2:
                         resp = n1 - n2
                         self.exibir_resultado(resp)
-                        return breakpoint
+                        return
                     elif opcao == 3:
                         resp = n1 * n2
                         self.exibir_resultado(resp)
-                        return breakpoint
+                        return
                     elif opcao == 4:
                         try:
                             resp = n1 / n2
                             self.exibir_resultado(resp)
-                            return breakpoint
+                            return
                         except ZeroDivisionError:
                             print("\033[31mNÃO É POSSÍVEL DIVIDIR POR ZERO\033[0m")
             elif opcao == 0:
@@ -70,6 +70,5 @@ class Calculadora:
         while True:
             try:
                 return float(input(f"{mensagem}"))
-                break
             except ValueError:
                 print("\033[31mESCOLHA UMA OPÇÃO VALIDA\033[0m")
