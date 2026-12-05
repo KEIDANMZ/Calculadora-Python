@@ -5,9 +5,9 @@ class Calculadora:
         self.menu()
 
     def menu(self):
-        operacoes = ["Adição", "Subtração", "Multiplicação", "Divisão", "Sair"]
-        texto = "CALCULADORA PYTHON"
         while True:
+            operacoes = ["Adição", "Subtração", "Multiplicação", "Divisão", "Sair"]
+            texto = "CALCULADORA PYTHON"
             print("=" * 30)
             print(texto.center(30))
             print("=" * 30)
@@ -22,14 +22,11 @@ class Calculadora:
 
     def operacoes_aritmeticas(self):
         while True:
-            while True:
-                try:
-                    opcao = int(input("Escolhe uma operação: "))
-                    break
-                except ValueError:
-                    print("\033[31mESCOLHA UMA OPÇÃO VALIDA\033[0m")
-            if opcao in (1, 2, 3, 4):
-                while True:
+            try:
+                opcao = int(input("Escolhe uma operação: "))
+                if opcao == 0:
+                    return sys.exit(0)
+                elif opcao in (1, 2, 3, 4):
                     n1 = self.ler_numero("Digite o primeiro número: ")
                     n2 = self.ler_numero("Digite o segundo número: ")
                     print("=" * 30)
@@ -52,9 +49,10 @@ class Calculadora:
                             return
                         except ZeroDivisionError:
                             print("\033[31mNÃO É POSSÍVEL DIVIDIR POR ZERO\033[0m")
-            elif opcao == 0:
-                return sys.exit(0)
-            else:
+                            return
+                else:
+                    print("\033[31mESCOLHA UMA OPÇÃO VALIDA\033[0m")
+            except ValueError:
                 print("\033[31mESCOLHA UMA OPÇÃO VALIDA\033[0m")
 
 
