@@ -1,4 +1,6 @@
 import sys
+import math
+
 
 class Calculadora:
     def __init__(self):
@@ -57,13 +59,20 @@ class Calculadora:
 
 
     def exibir_resultado(self, resp):
-        resultado = f"{resp:.12g}"
-        print(f"RESULTADO: {resultado}")
+        if math.isfinite(resp):
+            resultado = f"{resp:.12g}"
+            print(f"RESULTADO: {resultado}")
+        else:
+            print("\033[31mERRO: RESULTADO FORA DOS LIMITES NUMÉRICOS DA CALCULADORA\033[0m")
 
 
     def ler_numero(self, mensagem):
         while True:
             try:
-                return float(input(f"{mensagem}"))
+                numero = float(input(f"{mensagem}"))
+                if math.isfinite(numero):
+                    return numero
+                else:
+                    print("\033[31mDIGITE UM NÚMERO FINITO\033[0m")
             except ValueError:
                 print("\033[31mESCOLHA UMA OPÇÃO VALIDA\033[0m")
