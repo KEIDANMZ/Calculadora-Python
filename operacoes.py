@@ -2,7 +2,7 @@ import sys
 
 class Calculadora:
     def __init__(self):
-        self.menu()
+        pass
 
     def menu(self):
         while True:
@@ -57,10 +57,7 @@ class Calculadora:
 
 
     def exibir_resultado(self, resp):
-        if resp.is_integer():
-            resultado = int(resp)
-        else:
-            resultado = f"{resp:.2f}"
+        resultado = f"{resp:.12g}"
         print(f"RESULTADO: {resultado}")
 
 
