@@ -33,20 +33,20 @@ class Calculadora:
                     n2 = self.ler_numero("Digite o segundo número: ")
                     print("=" * 30)
                     if opcao == 1:
-                        resp = n1 + n2
+                        resp = self.somar(n1, n2)
                         self.exibir_resultado(resp)
                         return
                     elif opcao == 2:
-                        resp = n1 - n2
+                        resp = self.subtrair(n1, n2)
                         self.exibir_resultado(resp)
                         return
                     elif opcao == 3:
-                        resp = n1 * n2
+                        resp = self.multiplicar(n1, n2)
                         self.exibir_resultado(resp)
                         return
                     elif opcao == 4:
                         try:
-                            resp = n1 / n2
+                            resp = self.dividir(n1, n2)
                             self.exibir_resultado(resp)
                             return
                         except ZeroDivisionError:
@@ -75,4 +75,20 @@ class Calculadora:
                 else:
                     print("\033[31mDIGITE UM NÚMERO FINITO\033[0m")
             except ValueError:
-                print("\033[31mESCOLHA UMA OPÇÃO VALIDA\033[0m")
+                print("\033[31mDIGITE UM NÚMERO VÁLIDO\033[0m")
+
+
+    def somar(self, n1, n2):
+        return n1 + n2
+
+
+    def subtrair(self, n1, n2):
+        return n1 - n2
+
+
+    def multiplicar(self, n1, n2):
+        return n1 * n2
+
+
+    def dividir(self, n1, n2):
+        return n1 / n2

@@ -10,17 +10,18 @@ Uma calculadora simples em Python executada pelo terminal. O projeto apresenta u
 - Divisão
 - Validação de opções do menu
 - Validação de números digitados pelo usuário
+- Rejeição de valores não finitos (`inf` e `nan`)
 - Tratamento de divisão por zero
-- Exibição de resultados inteiros sem casas decimais
-- Exibição de resultados decimais com duas casas decimais
-- Encerramento seguro pela opção **Sair**
+- Exibição de resultados com até 12 dígitos significativos
+- Encerramento pela opção **Sair**
+- Tratamento de interrupções de execução
 
 ## Requisitos
 
 - Python 3
 - Terminal ou prompt de comando compatível com entrada e saída padrão
 
-O projeto não utiliza bibliotecas externas.
+A aplicação não utiliza bibliotecas externas.
 
 ## Como executar
 
@@ -77,4 +78,5 @@ A classe `Calculadora`, definida em `operacoes.py`, é responsável por:
 - Solicitar os números;
 - Executar a operação escolhida;
 - Formatar e exibir o resultado;
+- Tratar erros matemáticos;
 - Encerrar o programa pela opção correspondente.
